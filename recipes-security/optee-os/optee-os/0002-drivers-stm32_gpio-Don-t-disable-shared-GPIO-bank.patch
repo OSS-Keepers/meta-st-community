@@ -1,0 +1,30 @@
+From 9f1513a601fdc70026ce6ffe9f70eb459a397002 Mon Sep 17 00:00:00 2001
+From: Vyacheslav Yurkov <uvv.mail@gmail.com>
+Date: Tue, 8 Dec 2026 14:09:33 +0000
+Subject: [PATCH] drivers: stm32_gpio: Don't disable shared GPIO bank
+
+The GPIO bank needed for the PMIC is shared between secure and unsecure
+world. There should be a generic solution in order to keep the clock
+working or accessible from Linux.
+
+Upstream-Status: [Inappropriate, workaround]
+
+Signed-off-by: Vyacheslav Yurkov <uvv.mail@gmail.com>
+---
+ core/drivers/stm32_gpio.c | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/core/drivers/stm32_gpio.c b/core/drivers/stm32_gpio.c
+index fe030707b..fbff10b40 100644
+--- a/core/drivers/stm32_gpio.c
++++ b/core/drivers/stm32_gpio.c
+@@ -1236,6 +1236,9 @@ static TEE_Result dt_stm32_gpio_bank(const void *fdt, int node,
+ 	bank->clock = clk;
+ 	bank->gpio_chip.ops = &stm32_gpio_ops;
+ 	bank->sec_support = compat->secure_control;
++	/* GPIO A is shared between secure and unsecure world */
++	if (bank->bank_id == GPIO_BANK_A)
++		clk_enable(bank->clock);
+ 
+ 	/* Parse gpio-ranges with its 4 parameters */
+ 	cuint = fdt_getprop(fdt, node, "gpio-ranges", &len);
