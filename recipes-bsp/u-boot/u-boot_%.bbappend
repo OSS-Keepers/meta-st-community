@@ -1,5 +1,7 @@
 FILESEXTRAPATHS:prepend := "${THISDIR}/files:"
 
+SRC_URI:append:signed = " file://signed.cfg"
+
 # Select the board DT (OF_UPSTREAM name, e.g. st/stm32mp157f-dk2)
 EXTRA_OEMAKE:append:stm32mp15 = " DEVICE_TREE=${UBOOT_DEVICE_TREE}"
 
