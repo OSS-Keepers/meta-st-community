@@ -82,6 +82,39 @@ Replace `/dev/sdX` with your card reader's device.
 4. Power the board from a **5 V / 3 A USB-C** supply. With a weaker supply,
    U-Boot prints a warning and the board can become unstable under load.
 
+## Generating signing keys
+ 
+Signed builds (work in progress, see "Known limitations") need two keys.
+Keep them out of git, for example in `keys/devel/` next to the checkout
+(`/work/keys/devel` inside the kas container), and add `keys/` to
+`.gitignore`.
+ 
+```
+mkdir -p keys/devel
+```
+ 
+**1. FIT signing key (U-Boot verified boot).** An RSA-2048 key and a
+self-signed certificate, named after `UBOOT_SIGN_KEYNAME` (here `dev`). These
+are the same commands OE-core runs when it generates the keys itself
+(`FIT_GENERATE_KEYS = "1"`):
+ 
+```
+openssl genrsa -F4 -out keys/devel/dev.key 2048
+openssl req -batch -new -x509 -key keys/devel/dev.key -out keys/devel/dev.crt
+```
+ 
+`linux-yocto-fitimage` signs the FIT with this key, and the `u-boot` recipe
+embeds the matching public key into U-Boot's device tree.
+
+**2. STM32 boot image key (BL2).** An ECDSA NIST P-256 key for
+`stm32mp-sign-tool`, which signs TF-A BL2 with the STM32 header v1 used by
+the STM32MP15 BootROM. The signed TF-A build also passes it to TF-A as
+`ROT_KEY` (`SECBOOT_SIGN_KEY`):
+ 
+```
+openssl ecparam -name prime256v1 -genkey -out keys/devel/stm32-secboot.pem
+```
+
 ## License
 
 MIT, see [LICENSE](LICENSE). Upstream components keep their own licenses.
