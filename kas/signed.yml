@@ -1,0 +1,11 @@
+header:
+  version: 14
+
+local_conf_header:
+  signing: |
+    DISTROOVERRIDES .= ":signed"
+    UBOOT_SIGN_ENABLE = "1"
+    UBOOT_SIGN_KEYDIR = "/work/keys/devel"
+    UBOOT_SIGN_KEYNAME = "dev"
+    FIT_GENERATE_KEYS = "0"
+    SECBOOT_SIGN_KEY = "/work/keys/devel/stm32-secboot.pem"

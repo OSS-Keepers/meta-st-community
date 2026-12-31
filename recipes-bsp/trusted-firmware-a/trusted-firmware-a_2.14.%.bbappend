@@ -16,10 +16,8 @@ EXTRA_OEMAKE:append = " \
 "
 
 do_deploy:append:signed() {
-    echo "Check input file ${DEPLOYDIR}/${PN}/fip.bin"
-    echo "Output file name ${DEPLOYDIR}/${PN}/fip-signed.bin"
     stm32mp-sign-tool -v -k "${SECBOOT_SIGN_KEY}" \
-        -i ${DEPLOYDIR}/${PN}/tf-a-${TFA_DTB_NAME}.stm32 \
-        -o ${DEPLOYDIR}/${PN}/tf-a-${TFA_DTB_NAME}-signed.stm32 \
+        -i ${DEPLOYDIR}/tf-a-${TFA_DTB_NAME}.stm32 \
+        -o ${DEPLOYDIR}/tf-a-${TFA_DTB_NAME}-signed.stm32 \
         -h ${DEPLOYDIR}/secureboot-pubkey-hash.bin
 }
