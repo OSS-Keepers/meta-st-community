@@ -9,7 +9,7 @@ TFA_BUILD_TARGET = "all fip"
 TFA_UBOOT = "1"
 TFA_BUILD_PLAT = "${B}/stm32mp1/release"
 
-EXTRA_OEMAKE:append:signed = " ${@bb.utils.contains('TFA_MBEDTLS', '1', 'TRUSTED_BOARD_BOOT=1', '', d)}"
+TFA_MBEDTLS:signed = "1"
 
 EXTRA_OEMAKE:append = " \
     BL32=${STAGING_DIR_TARGET}${nonarch_base_libdir}/firmware/tee-header_v2.bin \
