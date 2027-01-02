@@ -1,0 +1,42 @@
+header:
+  version: 14
+
+repos:
+  bitbake:
+    url: https://git.openembedded.org/bitbake
+    commit: 6e260eb6ab1631607ea414d9ff8ede1155faa5d9 # 2026-12-11 (2.18)
+    path: external/bitbake
+    layers:
+      layer-path: disabled
+
+  meta-st-community:
+
+  openembedded-core:
+    url: https://git.openembedded.org/openembedded-core
+    commit: 1dc4b90903b014a610c753ce0cc65b343a17796b # Wrynose / 2026-12-11
+    path: external/openembedded-core
+    layers:
+      meta:
+
+  meta-openembedded:
+    url: https://github.com/openembedded/meta-openembedded.git
+    commit: e720cf76b3437f106682805e21e9dfcd0558d6ea # Wrynose / 2026-12-11
+    path: external/meta-openembedded
+    layers:
+      meta-oe:
+      meta-networking:
+      meta-python:
+      meta-filesystems:
+      meta-multimedia:
+
+  meta-arm:
+    url: https://git.yoctoproject.org/meta-arm
+    commit: 673e8d7c5dcd14de58092eb73e6ecc5eee5c1735 # Wrynose / 2026-12-11
+    path: external/meta-arm
+    layers:
+      meta-arm:
+      meta-arm-toolchain:
+
+local_conf_header:
+  base: |
+    INHERIT += "rm_work"

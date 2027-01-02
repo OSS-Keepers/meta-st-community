@@ -1,0 +1,14 @@
+header:
+  version: 14
+
+distro: poky
+target: core-image-minimal
+
+repos:
+  meta-yocto:
+    url: https://git.yoctoproject.org/meta-yocto
+    commit: e941c69844c28fc40c4f149251f7281207525abe # Wrynose / 2026-12-11
+    path: external/meta-yocto
+    layers:
+      meta-yocto-bsp:
+      meta-poky:

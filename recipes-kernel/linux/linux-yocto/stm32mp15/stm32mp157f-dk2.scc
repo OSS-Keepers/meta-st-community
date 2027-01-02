@@ -1,0 +1,25 @@
+define KMACHINE stm32mp157f-dk2
+define KTYPE base
+define KARCH arm
+
+#include ktypes/standard/standard.scc
+include ktypes/base/base.scc
+include features/power/arm.scc
+include cfg/smp.scc
+include features/usb/usb-base.scc
+include features/i2c/i2c.scc
+include features/i2c/i2cdev.scc
+include features/spi/spi.scc
+include features/spi/spidev.scc
+include cfg/fs/ext4.scc
+include cfg/fs/vfat.scc
+include features/rpmb/rpmb-base.scc
+include features/optee/optee.scc
+include features/hrt/hrt.scc
+include cfg/timer/no_hz.scc
+include features/usb/ehci-hcd.scc
+include features/usb/ohci-hcd.scc
+
+kconf non-hardware systemd.cfg
+kconf hardware stm32mp15.cfg
+kconf non-hardware debug.cfg
